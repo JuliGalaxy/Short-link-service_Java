@@ -65,8 +65,13 @@ public final class Main {
                         case "exit" -> { return; }
                         case "user" -> {
                             requireArgs(parts, 2, "user UUID");
-                            owner = UUID.fromString(parts[1]);
-                            System.out.println("Текущий пользователь: " + owner);
+                            if (parts[1].equalsIgnoreCase("new")) {
+                                owner = null;
+                                System.out.println("Новый пользователь: UUID появится после создания первой ссылки.");
+                            } else {
+                                owner = UUID.fromString(parts[1]);
+                                System.out.println("Текущий пользователь: " + owner);
+                            }
                         }
                         case "whoami" -> System.out.println(owner == null ? "Пользователь ещё не выбран." : owner);
                         case "create" -> {
@@ -121,6 +126,6 @@ public final class Main {
     }
 
     private static void help() {
-        System.out.println("create URL [лимит] — создать ссылку\nuser UUID — выбрать пользователя\nwhoami — показать UUID\nlist — мои ссылки\nopen КОД — открыть ссылку\nlimit КОД ЧИСЛО — изменить лимит\ndelete КОД — удалить ссылку\nhelp — помощь\nexit — выход");
+        System.out.println("create URL [лимит] — создать ссылку\nuser UUID — выбрать пользователя\nuser new — начать работу как новый пользователь\nwhoami — показать UUID\nlist — мои ссылки\nopen КОД — открыть ссылку\nlimit КОД ЧИСЛО — изменить лимит\ndelete КОД — удалить ссылку\nhelp — помощь\nexit — выход");
     }
 }
